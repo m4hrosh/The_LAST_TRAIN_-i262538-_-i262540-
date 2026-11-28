@@ -13,13 +13,13 @@ for (int f = 0;f<NUM_FLOORS; f++)
 {
 for (int c = 0; c<ROOMS_PER_FLOOR-1; c++) 
 {
-horizontalConn[f][c] = CONN_NONE;
+horizontalConn[f][c] =CONN_NONE;
 }
 for (int r = 0; r<ROOMS_PER_FLOOR; r++) 
 {
 entityCounts[f][r] = 0;
 for (int e = 0; e<MAX_ENTITIES_PER_ROOM; e++) {
-roomEntities[f][r][e] = ENT_NONE;
+roomEntities[f][r][e]= ENT_NONE;
 }
 }
 }
@@ -32,7 +32,7 @@ if (!(in_file >> ch)) {
 in_file.close();
 return false;
 }
-if (ch== '.') 
+if (ch=='.') 
 {
 horizontalConn[f][c] = CONN_NONE;
 } 
