@@ -42,40 +42,35 @@ for(int i=0;i<entityCount;i++){
  cout<<"  - ["<<sym<<"] "<<getEntityName(sym)<<endl;
  }
 }
-void renderAsciiBuilding(int playerFloor, int playerRoom){
+void renderAsciiBuilding(int playerFloor, int playerRoom)
+{
 cout<<endl;
-cout<<"=== FACILITY BLUEPRINT ([P] = Player) ==="<<endl;
+cout<<"=== Facility Blueprint ==="<<endl;
+cout<<"+-----------------+-----------------+-----------------+-----------------+"<<endl;
+cout<<"| f5-r1 [7][a]  d | f5-r2 [train] d | f5-r3 [@]     w | f5-r4 [&]     | [l2]"<<endl;
+cout<<"+-------s3--------+-----------------+-----------------+-----------------+"<<endl;
+cout<<"| f4-r1 [!]     w | f4-r2 [%][$]  # | f4-r3 [2]     d | f4-r4         | [l2]"<<endl;
+cout<<"+-------s2--------+-----------------+-----------------+-----------------+"<<endl;
+cout<<"| f3-r1         l | f3-r2 [4][*]  w | f3-r3 [c]     d | f3-r4 [;][(]  |"<<endl;
+cout<<"+-----------------+-----------------+-----------------+-----------------+"<<endl;
+cout<<"| f2-r1         d | f2-r2 [l1]    | | f2-r3 [+]     d | f2-r4         | [l2]"<<endl;    
+ cout<<"+-------s1--------+-----------------+-----------------+-----------------+"<<endl;
+cout<<"| f1-r1 [start] w | f1-r2 [<]     | | f1-r3         d | f1-r4 [])) ]  |"<<endl;
+cout<<"+-----------------+-----------------+-----------------+-----------------+"<<endl;
+cout<<endl;
+cout<<"Current Position Grid (You Are At *):"<<endl;
 for(int f=NUM_FLOORS-1;f>=0;f--){
- cout<<"Floor "<<f+1<<": ";
- for(int r=0;r<ROOMS_PER_FLOOR;r++){
+ cout<<"floor "<<(f+1)<<": ";
+for(int r=0;r< ROOMS_PER_FLOOR;r++){
   if(f==playerFloor && r==playerRoom){
-   cout<<"[ P ]";
-   }
+    cout<<"[*f"<<(f+1)<<"-r"<<(r+1)<<"*] ";
+    }
   else{
-   cout<<"[R"<<r+1<<" ]";
+    cout<<"[ f"<<(f+1)<<"-r"<<(r+1)<<" ] ";
+    }
    }
-  if(r<ROOMS_PER_FLOOR-1){
-   if(f==4 && r==0) cout<<"-D-";
-   else if(f==4 && r==1) cout<<"-D-";
-   else if(f==4 && r==2) cout<<"-W-";
-   else if(f==3 && r==0) cout<<"-W-";
-   else if(f==3 && r==1) cout<<"-#-";
-   else if(f==3 && r==2) cout<<"-D-";
-   else if(f==2 && r==0) cout<<"-L-";
-   else if(f==2 && r==1) cout<<"-W-";
-   else if(f==2 && r==2) cout<<"-D-";
-   else if(f==1 && r==0) cout<<"-D-";
-   else if(f==1 && r==1) cout<<"-L1-";
-   else if(f==1 && r==2) cout<<"-D-";
-   else if(f==0 && r==0) cout<<"-W-";
-   else if(f==0 && r==1) cout<<"-L1-";
-   else if(f==0 && r==2) cout<<"-D-";
-   }
- }
  cout<<endl;
  }
-cout<<"stairs: S1(F1-R1<->F2-R1), S2(F2-R1<->F3-R1), S3(F4-R1<->F5-R1)"<<endl;
-cout<<"lifts : L1(F1<->F2 at R2/R3), L2(F2-R4<->F4-R4<->F5-R4)"<<endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
 cout<<endl;
