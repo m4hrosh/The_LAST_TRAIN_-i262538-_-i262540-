@@ -50,6 +50,7 @@ if(objectives[OBJ_LIFT_PASS]==true){
  objectives[OBJ_LIFT2_ACTIVE]=true;
  }
 return true;
+}
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]){
 if (objectives[OBJ_CLUE_4]==false || objectives[OBJ_CLUE_2]==false || objectives[OBJ_CLUE_7]==false){
  return false;
