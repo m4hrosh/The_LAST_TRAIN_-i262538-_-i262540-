@@ -71,6 +71,12 @@ for(int f=0;f<NUM_FLOORS;f++){
  for(int r=0;r<ROOMS_PER_FLOOR;r++){
   int count=0;
   in_file>>count;
+  if(count<0){
+   count=0;
+   }
+  if(count>MAX_ENTITIES_PER_ROOM){
+   count=MAX_ENTITIES_PER_ROOM;
+   }
   entityCounts[f][r]=count;
   for(int e=0;e<MAX_ENTITIES_PER_ROOM;e++){
    roomEntities[f][r][e]=ENT_NONE;
@@ -97,10 +103,10 @@ out_file<<"========================================"<<endl;
 out_file<<"      THE LAST TRAIN - GAME SUMMARY     "<<endl;
 out_file<<"========================================"<<endl;
 if(victory==true){
- out_file<<"outcome          : VICTORY"<<endl;
+ out_file<<"outcome          : victory"<<endl;
  }
 else{
- out_file<<"outcome          : DEFEAT"<<endl;
+ out_file<<"outcome          : defeat"<<endl;
  }
 out_file<<"final score      : "<<score<<" / 520"<<endl;
 out_file<<"remaining energy : "<<remainingEnergy<<endl;
