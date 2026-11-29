@@ -1,4 +1,5 @@
 #include "switches.h"
+#include "physics.h"
 #include "util.h"
 using namespace std;
 
@@ -58,5 +59,3 @@ if (objectives[OBJ_CLUE_4]==false || objectives[OBJ_CLUE_2]==false || objectives
 bool match=stringEquals(enteredCode, "427");
 return match;
 }
-
-// Door lock mechanics, lifts, and cabinet verification without structures
