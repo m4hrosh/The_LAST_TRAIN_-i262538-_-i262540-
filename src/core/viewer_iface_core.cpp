@@ -1,5 +1,8 @@
 #include "viewer_iface.h"
 #include "util.h"
+#include "level.h"
+using namespace std;
+
 void printRoomTitle(int floor, int room){
 const char* room_names[NUM_FLOORS][ROOMS_PER_FLOOR]={{"Entrance Lobby", "Reception", "Waiting Area", "Utility Room"}, {"Lounge", "Archive", "Lab", "Meeting Room"}, {"Stairwell Annex", "Security Vestibule", "Animal Room", "Control Room"}, {"First Aid Station", "Medical Room", "Maintenence Corridor", "Office"}, {"Security Room", "Training Boarding Platform", "Storage ROom", "Observation Deck"}};
 if(floor>=0 && floor<NUM_FLOORS && room>=0 && room<ROOMS_PER_FLOOR){
@@ -119,4 +122,3 @@ if(objectives[OBJ_TRAIN_PREPARED]==true) cout<<"[X]";
 else cout<<"[ ] ";
 cout<<"Prepare & Board Train at F5-R2"<<endl;
 }
-// Terminal UI and dashboard rendering using primitive parameters
