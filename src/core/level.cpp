@@ -70,26 +70,145 @@ if(!(in_file>>playerFloor>>playerRoom>>energy>>time>>score>emergencyTripsLeft)){
  in_file.close();
  return false;
  }
+playerFloor=0;
+playerRoom=0;
+energy=INITIAL_ENERGY;
+time=INITIAL_TIME;
+score=INITIAL_SCORE;
+emergencyTripsLeft=0;
 inventoryCount=0;
 for(int i=0;i<MAX_INVENTORY_CAPACITY;i++){
  inventory[i]=ENT_NONE;
  }
 for(int i=0;i<NUM_OBJECTIVES;i++){
- int flag=0;
- if(in_file>>flag){
-  if(flag!=0){
-   objectives[i]=true;
+ objectives[i]=false;
+ }
+char line[MAX_LINE_LEN];
+bool read_any=false;
+while(in_file.getline(line, MAX_LINE_LEN)){
+ int colon_pos=-1;
+ int i=0;
+ while(line[i]!='\0'){
+  if(line[i]==':'){
+   colon_pos=i;
+   break;
    }
-  else{
-   objectives[i]=false;
+  i++;
+  }
+ if(colon_pos==-1){
+  continue;
+  }
+ char key[MAX_LINE_LEN];
+ char val[MAX_LINE_LEN];
+ int k=0;
+ for(int j=0;j<colon_pos && k<MAX_LINE_LEN-1;j++){
+  key[k++]=line[j];
+  }
+ key[k]='\0';
+ int v=0;
+ for(int j=colon_pos+1;line[j]!='\0' && v<MAX_LINE_LEN-1;j++){
+  val[v++]=line[j];
+  }
+ val[v]='\0';
+ int k_start=0;
+ while(key[k_start]==' ' || key[k_start]=='\t' || key[k_start]=='\r' || key[k_start]=='\n'){
+  k_start++;
+  }
+ int k_end=0;
+ while(key[k_end]!='\0'){
+  k_end++;
+  }
+ while(k_end>k_start && (key[k_end-1]==' ' || key[k_end-1]=='\t' || key[k_end-1]=='\r' || key[k_end-1]=='\n')){
+  k_end--;
+  }
+ int k_len=0;
+ for(int j=k_start;j<k_end;j++){
+  key[k_len++]=key[j];
+  }
+ key[k_len]='\0';
+ if(key[0]=='\0'){
+  continue;
+  }
+ int v_start=0;
+ while(val[v_start]==' ' || val[v_start]=='\t' || val[v_start]=='\r' || val[v_start]=='\n'){
+  v_start++;
+  }
+ int v_end=0;
+ while(val[v_end]!='\0'){
+  v_end++;
+  }
+ while(v_end>v_start && (val[v_end-1]==' ' || val[v_end-1]=='\t' || val[v_end-1]=='\r' || val[v_end-1]=='\n')){
+  v_end--;
+  }
+ int v_len=0;
+ for(int j=v_start;j<v_end;j++){
+  val[v_len++]=val[j];
+  }
+ val[v_len]='\0';
+ read_any=true;
+ bool is_yes=(val[0]=='Y' || val[0]=='y' || val[0]=='1');
+ if(key[0]=='I' && key[8]=='E'){
+  energy=atoi(val);
+  }
+ else if(key[0]=='I' && key[8]=='T'){
+  time=atoi(val);
+  }
+ else if(key[0]=='I' && key[8]=='S'){
+  score=atoi(val);
+  }
+ else if(key[0]=='E' && key[10]=='T'){
+  emergencyTripsLeft=atoi(val);
+  }
+ else if(key[0]=='S' && key[5]=='R' && (val[0]=='F' || val[0]=='f')){
+  int f=atoi(val+1)-1;
+  int r_pos=-1;
+  int p=1;
+  while(val[p]!='\0'){
+   if(val[p]=='R' || val[p]=='r'){
+    r_pos=p;
+    break;
+    }
+   p++;
+   }
+  if(r_pos!=-1){
+   int r=atoi(val+r_pos+1)-1;
+   if(f>=0 && f<NUM_FLOORS && r>=0 && r<ROOMS_PER_FLOOR){
+    playerFloor=f;
+    playerRoom=r;
+    }
    }
   }
- else{
-  objectives[i]=false;
+ else if(key[0]=='I' && key[8]=='I' && !(val[0]=='N' && val[1]=='O' && val[2]=='N' && val[3]=='E') && !(val[0]=='n' && val[1]=='o' && val[2]=='n' && val[3]=='e')){
+  for(int j=0;val[j]!='\0' && inventoryCount<MAX_INVENTORY_CAPACITY;j++){
+   if(val[j]!=' ' && val[j]!=','){
+    inventory[inventoryCount++]=val[j];
+    }
+   }
+  }
+ else if(key[0]=='P' && key[10]=='R'){
+  objectives[OBJ_PASSENGER_RESCUED]=is_yes;
+  }
+ else if(key[0]=='C' && key[4]=='R'){
+  objectives[OBJ_CAT_SECURED]=is_yes;
+  }
+ else if(key[0]=='C' && key[8]=='U'){
+  objectives[OBJ_CABINET_UNLOCKED]=is_yes;
+  }
+ else if(key[0]=='T' && key[6]=='K'){
+  objectives[OBJ_TRAIN_KEY]=is_yes;
+  }
+ else if(key[0]=='F' && key[5]=='I'){
+  objectives[OBJ_FUSE_INSTALLED]=is_yes;
+  }
+ else if(key[0]=='L' && key[5]=='P'){
+  objectives[OBJ_LIFT_PASS]=is_yes;
+  }
+ else if(key[0]=='T' && key[6]=='P'){
+  objectives[OBJ_TRAIN_PREPARED]=is_yes;
   }
  }
 in_file.close();
-return true;
+return read_any;
 }
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1]){
 if(startFloor<0 || startFloor>=NUM_FLOORS || startRoom<0 || startRoom>=ROOMS_PER_FLOOR){
